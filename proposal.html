@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مقترح موقع مستشفى المدينة للمرأة</title>
+<meta name="claude:search" content="مقترح لإعادة بناء موقع مستشفى المدينة للمرأة في الإسكندرية: تشخيص الموقع الحالي، مقارنة بالمنافسين، المعايير العالمية للمواقع الطبية، هيكل الصفحات، مسار الحجز، التقنية المقترحة، مراحل التنفيذ ومؤشرات القياس. صفحة عربية بألوان وردية وزرقاء مع نموذج هاتف للصفحة الرئيسية الجديدة. Website redesign proposal for a women's hospital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1216);--ink:light-dark(#2a1f30,#f6ecf0);--muted:light-dark(#6c6173,#b6a9bd);
+--pur:light-dark(#4f62a8,#aab8f0);--purbg:light-dark(#8c2f49,#3a1622);--pink:light-dark(#c4425c,#ef9bab);
+--soft:light-dark(#fdf0f2,#24161c);--line:light-dark(#f2dde2,#402a33);--ok:light-dark(#1f7a4d,#6fd3a1);--bad:light-dark(#b8323a,#ff8a8f);--warn:light-dark(#9a6a10,#e8bf62)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.8 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.25;margin:0}
+h1{font-size:clamp(30px,4.6vw,50px)}h2{font-size:clamp(24px,3vw,34px);color:var(--pur);margin-bottom:10px}h3{font-size:18px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:72ch}a{color:var(--pur)}
+.wrap{max-width:1240px;margin:auto;padding:0 20px}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* hero */
+.hero{background:var(--purbg);color:#fff;padding:44px 0 0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:end}
+.hero p{color:#fde6ea;font-size:17.5px}
+.kicker{color:#ffd0da;font-weight:700;margin-bottom:10px}
+.asks{list-style:none;padding:0;margin:22px 0 34px;display:grid;gap:10px}
+.asks li{background:rgba(255,255,255,.08);border-radius:12px;padding:12px 16px}
+.asks b{color:#ffd0da}
+.phone{justify-self:center;width:min(300px,100%);background:#3a1622;border-radius:38px 38px 0 0;padding:14px 12px 0;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+.scr{background:#fff;color:#2a1f30;border-radius:28px 28px 0 0;overflow:hidden;font-size:12px;line-height:1.5}
+.scr .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-bottom:1px solid #eee}
+.scr .logo{font-weight:700;color:#4f62a8}.scr .logo span{color:#c4425c}
+.scr .sos{background:#b8323a;color:#fff;border-radius:20px;padding:2px 10px;font-weight:700}
+.scr .top{background:#fdf0f2;padding:16px 14px}
+.scr .top strong{display:block;font-size:17px;color:#8c2f49;line-height:1.35;margin-bottom:6px}
+.scr .btn{display:block;text-align:center;border-radius:10px;padding:9px;font-weight:700;margin-top:8px}
+.scr .b1{background:#c4425c;color:#fff}.scr .b2{background:#fff;color:#8c2f49;border:1px solid #f2c9d2}
+.scr .tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 14px}
+.scr .tiles div{border:1px solid #eee;border-radius:10px;padding:9px;font-weight:700;color:#8c2f49}
+.scr .tiles small{display:block;font-weight:400;color:#6c6173}
+.scr .wa{margin:0 14px 14px;background:#1f7a4d;color:#fff;border-radius:10px;padding:8px;text-align:center;font-weight:700}
+/* nav */
+nav{position:static;background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+@media(min-width:900px){nav{position:sticky;top:0}}
+nav .scroll{display:flex;gap:4px;white-space:nowrap;padding:8px 20px;max-width:1240px;margin:auto}
+nav a{flex:none;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:8px;font-size:14px}
+nav a:hover,nav a:focus-visible{background:var(--soft);color:var(--pur);outline:2px solid transparent}
+section{padding:54px 0;border-bottom:1px solid var(--line)}
+section.alt{background:var(--soft)}
+.lead{font-size:18px;color:var(--muted);margin-bottom:24px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.alt .card{background:var(--bg)}
+.card p{font-size:15px;color:var(--muted);margin:0}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:20px;padding:1px 10px;margin-bottom:8px}
+.t-bad{background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad)}
+.t-warn{background:color-mix(in srgb,var(--warn) 16%,transparent);color:var(--warn)}
+.t-ok{background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok)}
+.big{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));margin:6px 0 26px}
+.big div{border-inline-start:4px solid var(--pink);padding:4px 14px}
+.big b{display:block;font-family:"Readex Pro",sans-serif;font-size:34px;color:var(--pur);line-height:1.2}
+.big span{color:var(--muted);font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{color:var(--pur);font-weight:700;background:var(--soft)}
+.alt th{background:var(--bg)}
+.y{color:var(--ok);font-weight:700}.n{color:var(--bad);font-weight:700}.m{color:var(--warn);font-weight:700}
+.note{font-size:14px;color:var(--muted);border-inline-start:3px solid var(--warn);padding:6px 12px;margin:14px 0;max-width:none}
+.steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));counter-reset:s;margin:18px 0}
+.steps div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-size:15px;counter-increment:s}
+.steps div::before{content:counter(s);display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pink);color:#fff;font-weight:700;margin-bottom:6px}
+.std{display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
+.std div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.std b{color:var(--pur)}
+@media(max-width:640px){.std div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.phase{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.phase .card h3{color:var(--pur)}
+.phase ul,.card ul{margin:8px 0 0;padding-inline-start:20px;font-size:15px}
+.gantt{margin:24px 0 6px;display:grid;gap:8px}
+.gantt div{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.gantt i{display:block;height:22px;border-radius:6px;background:var(--pink)}
+.gantt .track{position:relative;height:22px;background:var(--soft);border-radius:6px}
+.gantt .track i{position:absolute;top:0}
+.alt .gantt .track{background:var(--bg)}
+footer{background:var(--purbg);color:#fde6ea;padding:30px 0;font-size:14px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.phone{width:min(280px,100%)}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}}
+
+/* light only */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light}
+.hero{background:linear-gradient(180deg,#fdf0f2,#fff);color:#2e2433;border-bottom:1px solid #f2dde2}
+.hero h1{color:#4f62a8}.hero p{color:#6e6271}.kicker{color:#c4425c}
+.asks li{background:#fff;border:1px solid #f2dde2}.asks b{color:#c4425c}
+.phone{background:#f2c9d2;box-shadow:0 -10px 40px rgba(140,47,73,.15)}
+footer{background:#fdf0f2;color:#6e6271;border-top:1px solid #f2dde2}
+.seesite{display:inline-block;margin-top:18px;background:linear-gradient(135deg,#c4425c,#4f62a8);color:#fff;text-decoration:none;font-weight:700;padding:12px 22px;border-radius:14px;box-shadow:0 10px 24px rgba(79,98,168,.25)}.seesite:hover{transform:translateY(-2px)}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero">
+<div class="wrap">
+<div>
+<div class="kicker">مقترح تطوير الموقع الإلكتروني — مستشفى المدينة للمرأة، الإسكندرية</div>
+<h1>موقع يحوّل الزيارة إلى حجز خلال دقيقة</h1>
+<p>الموقع الحالي يعرض خدمات قوية لا يجدها أي منافس في الإسكندرية، لكنه لا يسمح للمريضة بالحجز، وثلاث من صفحاته الأساسية معطلة. نقترح موقعًا جديدًا ثنائي اللغة، مبنيًا حول الحجز والثقة، ومطابقًا للمعايير العالمية للمواقع الطبية.</p>
+<ul class="asks">
+<li><b>المطلوب الآن:</b> إصلاح صفحات «من نحن» و«اتصل بنا» و«المعمل» وتوحيد أرقام الهاتف قبل أي حملة إعلانية.</li>
+<li><b>المطلوب في المقترح:</b> اعتماد هيكل الموقع الجديد ومسار الحجز والتقنية المقترحة.</li>
+<li><b>المطلوب من الإدارة:</b> بيانات الأطباء ومواعيدهم، الصور، الأسعار أو سياسة طلب السعر.</li>
+</ul>
+<a class="seesite" href="./" target="_blank" rel="noopener">شاهدي تصور الموقع المقترح ←</a>
+</div>
+<div class="phone" aria-label="تصور الصفحة الرئيسية الجديدة على الموبايل">
+<div class="scr">
+<div class="bar"><span class="logo">Madina <span>Women</span></span><span class="sos">طوارئ 24/7</span></div>
+<div class="top"><strong>رعاية متخصصة للمرأة وطفلها في كل مرحلة</strong>نساء وتوليد، حقن مجهري، ولادة وحضانات في مكان واحد.
+<span class="btn b1">احجزي موعدك الآن</span><span class="btn b2">ابحثي عن طبيب</span></div>
+<div class="tiles">
+<div>الحقن المجهري<small>أول مركز متخصص بالإسكندرية</small></div>
+<div>الولادة<small>طبيعي وقيصري</small></div>
+<div>الغرف والأجنحة<small>13 درجة إقامة</small></div>
+<div>الحضانات<small>رعاية المبتسرين</small></div>
+</div>
+<div class="wa">تواصلي عبر واتساب</div>
+</div>
+</div>
+</div>
+</header>
+
+<nav aria-label="أقسام المقترح"><div class="scroll">
+<a href="#audit">تشخيص الموقع الحالي</a><a href="#assets">نقاط القوة</a><a href="#bench">مقارنة المنافسين</a><a href="#standards">المعايير العالمية</a><a href="#sitemap">هيكل الموقع</a><a href="#booking">مسار الحجز</a><a href="#tech">التقنية</a><a href="#plan">مراحل التنفيذ</a><a href="#kpi">مؤشرات النجاح</a><a href="#needs">المطلوب من الإدارة</a>
+</div></nav>
+
+<main>
+<section id="audit"><div class="wrap">
+<h2>الموقع الحالي يخسر المريضة قبل أن تتواصل</h2>
+<p class="lead">فحص madinawomen.com في 13 ديسمبر 2026. المشاكل مرتبة حسب أثرها على الحجز.</p>
+<div class="big">
+<div><b>3</b><span>صفحات أساسية تعطي خطأ 500: من نحن، اتصل بنا، المعمل</span></div>
+<div><b>0</b><span>نموذج حجز أونلاين أو زر واتساب</span></div>
+<div><b>4</b><span>أطباء فقط مذكورون بالاسم، كلهم في الحقن المجهري</span></div>
+<div><b>2015</b><span>تاريخ أقدم الصور المستخدمة على الموقع</span></div>
+</div>
+<div class="grid" id="issues"></div>
+<p class="note">ملاحظة للمقترح: ملف دليل المستشفيات يذكر الرابط madinawomenhospital.com، والرابط الفعلي للموقع هو madinawomen.com. يُفضّل تصحيحه في أي مستند يُرسل للعميل.</p>
+</div></section>
+
+<section id="assets" class="alt"><div class="wrap">
+<h2>لدى المستشفى ميزات لا يعرضها أي منافس محلي</h2>
+<p class="lead">هذه المعلومات موجودة فعلًا على الموقع الحالي، لكنها مدفونة في صفحات فرعية. الموقع الجديد يضعها في الواجهة.</p>
+<div class="grid" id="strengths"></div>
+<p class="note">ادعاء «أول مركز متخصص للخصوبة في الإسكندرية» و«أول معمل بنظام الكبسولة في مصر» منشور على الموقع الحالي، ويجب أن تؤكده الإدارة كتابيًا قبل استخدامه في الموقع الجديد أو الإعلانات.</p>
+</div></section>
+
+<section id="bench"><div class="wrap">
+<h2>المنافسون المحليون ضعفاء رقميًا، والفرصة مفتوحة</h2>
+<p class="lead">مقارنة بأقرب منافسين في الإسكندرية من ملف الدليل. لا أحد منهم يقدم حجزًا أونلاين أو أسعار باقات، فمن يبدأ أولًا يأخذ السوق.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>الميزة</th><th>المدينة للمرأة (حاليًا)</th><th>أجيال</th><th>أليكس التخصصي</th><th>الموقع الجديد</th></tr></thead>
+<tbody id="cmp"></tbody>
+</table>
+</div>
+<p class="note">تمت مراجعة موقعي أجيال وأليكس التخصصي مباشرة. مواقع الندى، جوهر، أندلسية، سدرة، دانة الإمارات وبورتلاند لم تُفتح آليًا، وتحتاج مراجعة يدوية في المتصفح قبل إضافتها للجدول.</p>
+<h3 style="margin-top:26px">ما نأخذه من كل مرجع</h3>
+<div class="grid" id="borrow"></div>
+</div></section>
+
+<section id="standards" class="alt"><div class="wrap">
+<h2>المعايير العالمية التي يلتزم بها الموقع الجديد</h2>
+<p class="lead">هذه هي المواصفات التي تجعل الموقع «عالميًا» فعلًا، ويمكن قياس كل بند منها قبل التسليم.</p>
+<div class="std" id="std"></div>
+</div></section>
+
+<section id="sitemap"><div class="wrap">
+<h2>هيكل الموقع: 8 أقسام بدل قائمة مزدحمة</h2>
+<p class="lead">مبني على خريطة المحتوى المقترحة (30 صفحة)، ومجمّع في أقسام تفهمها المريضة من أول نظرة. كل صفحة لها نسخة إنجليزية مطابقة.</p>
+<div class="grid" id="map"></div>
+</div></section>
+
+<section id="booking" class="alt"><div class="wrap">
+<h2>مسار الحجز: 5 خطوات، بدون تسجيل حساب</h2>
+<p class="lead">الهدف أن تحجز المريضة من الموبايل في أقل من دقيقة، ويصل الطلب لفريق الحجز فورًا.</p>
+<div class="steps">
+<div>تختار الخدمة أو الطبيب، أو «أقرب موعد متاح»</div>
+<div>تختار اليوم والساعة، داخل العيادة أو أونلاين</div>
+<div>تكتب الاسم ورقم الموبايل فقط</div>
+<div>تأكيد فوري برقم حجز على الشاشة وواتساب</div>
+<div>تذكير قبل الموعد بـ 24 ساعة مع رابط الاتجاهات</div>
+</div>
+<p>إلى أن يُربط الموقع بنظام المستشفى، يعمل النموذج كطلب حجز يصل إلى واتساب وبريد فريق الحجز ولوحة متابعة، مع تتبع مصدر كل طلب (إعلان، بحث جوجل، فيسبوك). الدفع أونلاين أو العربون يُفعّل في المرحلة الثالثة بعد اعتماد الأسعار وسياسة الإلغاء.</p>
+</div></section>
+
+<section id="tech"><div class="wrap">
+<h2>التقنية: موقع سريع تديره المستشفى بنفسها</h2>
+<p class="lead">الموقع الحالي مبني على نظام PHP قديم بروابط index.php. نقترح بنية حديثة تفصل التصميم عن المحتوى.</p>
+<div class="grid" id="tech-cards"></div>
+<p class="note">بديل أبسط بتكلفة أقل: WordPress مع إضافة لغات احترافية وقالب مخصص خفيف. مناسب إذا كان فريق المستشفى معتادًا عليه، مع التزام بنفس معايير السرعة.</p>
+</div></section>
+
+<section id="plan" class="alt"><div class="wrap">
+<h2>التنفيذ على 3 مراحل خلال 14 أسبوعًا تقريبًا</h2>
+<p class="lead">كل مرحلة تُسلَّم وتعمل وحدها، فلا تنتظر الإدارة نهاية المشروع لترى نتيجة.</p>
+<div class="gantt" id="gantt"></div>
+<p class="note">المدد تقديرية، وتعتمد على سرعة توفير الصور وبيانات الأطباء والموافقات من الإدارة.</p>
+<div class="phase" id="phases" style="margin-top:20px"></div>
+</div></section>
+
+<section id="kpi"><div class="wrap">
+<h2>كيف نقيس النجاح</h2>
+<p class="lead">يُقاس كل مؤشر قبل الإطلاق (خط الأساس) ثم شهريًا بعده، في تقرير واحد للإدارة.</p>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th>المؤشر</th><th>الهدف</th><th>أداة القياس</th></tr></thead>
+<tbody id="kpis"></tbody>
+</table>
+</div>
+</div></section>
+
+<section id="needs" class="alt"><div class="wrap">
+<h2>المطلوب من إدارة المستشفى لبدء التنفيذ</h2>
+<div class="grid" id="need"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">مقترح تطوير موقع مستشفى المدينة للمرأة — ديسمبر 2026. الأرقام والادعاءات الطبية والأسعار تُعتمد من إدارة المستشفى قبل النشر.</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const cards=(id,arr,f)=>{$(id).innerHTML=arr.map(f).join('')};
+
+cards('issues',[
+['t-bad','عاجل','صفحات معطلة','«من نحن» و«اتصل بنا» و«المعمل» بالإنجليزية تعطي خطأ 500. المريضة التي تبحث عن العنوان لا تجده.'],
+['t-bad','عاجل','رقم الهاتف غير متطابق','الرقم الظاهر 034251066، لكن الضغط عليه يتصل بـ 034238430. أي مريضة تضغط من الموبايل تتصل برقم مختلف عن المكتوب.'],
+['t-bad','عاجل','لا يوجد حجز','لا نموذج حجز ولا واتساب. صفحة الغرف عنوانها «احجز غرفتك» ولا تحتوي على زر حجز.'],
+['t-warn','مهم','لا يوجد دليل أطباء','لا توجد صفحة أطباء أو مواعيد. المريضة تختار المستشفى غالبًا بسبب الطبيب.'],
+['t-warn','مهم','روابط غير موحدة','نفس الصفحة لها أكثر من رابط (/lap و /lab، و /rooms و /roomCategories)، ورابط سوشيال ميديا مكسور.'],
+['t-warn','مهم','ضعف في محركات البحث','روابط بصيغة index.php، عناوين صفحات عامة، وصور بدون وصف بديل، ولا تظهر بيانات منظمة.'],
+['t-ok','تحسين','أسماء وأخطاء نصية','تعدد اسم المستشفى (Madina Hospital / Madina Women\'s Hospital)، وأخطاء في أسماء الغرف ومصطلحات مثل Getting birth.'],
+['t-ok','تحسين','صور وتصميم قديم','صور من 2015 إلى 2019، وسلايدر ثقيل بـ 7 صور، وتصميم لا يعكس مستوى الأجنحة الفعلي.']
+],([c,t,h,p])=>`<div class="card"><span class="tag ${c}">${t}</span><h3>${h}</h3><p>${p}</p></div>`);
+
+cards('strengths',[
+['مركز حقن مجهري متقدم','نظام الكبسولة لعزل هواء المعمل، التصوير الوقتي للأجنة EmbryoScope، الحقن المكبر IMSI، الفحص الوراثي، والمساعدة على الفقس بالليزر.'],
+['13 درجة إقامة','من الجناح الإمبراطوري والملكي والرئاسي إلى بريمير والدرجة الثانية واليوم الواحد. لا يعرض أي منافس محلي هذا التنوع.'],
+['تجهيزات متكاملة','5 غرف عمليات، عناية مركزة، وحدة مبتسرين، معمل، وصيدلية في نفس المبنى.'],
+['خدمات تجربة الإقامة','سرير مرافق، وجبات، إنترنت، شاشة ذكية، كوافير، وجلسة تصوير للمولود. محتوى ممتاز لصفحات الغرف والفيديو.'],
+['مراكز تميز إضافية','الأطفال، التجميل، أمراض الثدي، جراحات المناظير، وجراحات السمنة.'],
+['فريق حقن مجهري معروف','أسماء مديري المركز منشورة. نبني عليها صفحات أطباء كاملة بالسيرة والمواعيد.']
+],([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`);
+
+const Y='<span class="y">نعم</span>',N='<span class="n">لا</span>',M=t=>`<span class="m">${t}</span>`;
+$('cmp').innerHTML=[
+['حجز موعد أونلاين',N,N,N,Y],
+['زر واتساب',N,Y,N,Y+' ثابت في كل صفحة'],
+['دليل أطباء بالمواعيد',N,M('بطاقات بدون مواعيد'),N,Y],
+['حاسبة تكاليف الولادة',N,Y,N,Y+' + طلب عرض سعر'],
+['قائمة شركات التأمين المتعاقدة',N,Y,Y,Y],
+['صفحة حضانات NICU مستقلة',M('ضمن الأقسام'),Y,Y,Y],
+['قصص نجاح / تجارب',N,Y,N,Y+' بموافقة مكتوبة'],
+['عرض الغرف والأجنحة',M('بدون حجز'),N,M('قائمة مزايا'),Y+' مع جولة فيديو'],
+['مدونة تثقيفية',N,Y,N,Y+' بمراجعة طبية'],
+['نسخة عربية وإنجليزية',Y,Y,Y,Y],
+['كل الصفحات تعمل',N,M('نصوص قالب لم تُحذف'),M('نصوص تجريبية'),Y]
+].map(r=>`<tr>${r.map((c,i)=>i?`<td>${c}</td>`:`<td><b>${c}</b></td>`).join('')}</tr>`).join('');
+
+cards('borrow',[
+['أجيال — الإسكندرية','حاسبة تكاليف الولادة وحاسبة الحمل والتبويض. أدوات تجذب البحث على جوجل وتجيب عن أول سؤال قبل الحجز.'],
+['أليكس التخصصي — الإسكندرية','رابط «شركات التأمين» في أعلى الموقع. المريضة في مصر تسأل عن التأمين قبل أي شيء.'],
+['المستشفيات الخليجية والأوروبية','صفحات منفصلة لكل مرحلة (حمل عالي الخطورة، ولادة، ما بعد الولادة، حديثو الولادة)، وباقات ولادة واضحة، وجولات افتراضية. تُراجع يدويًا لاختيار أفضل الأمثلة.']
+],([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`);
+
+$('std').innerHTML=[
+['الموبايل أولًا','التصميم يبدأ من شاشة الموبايل، وأزرار الاتصال والواتساب والطوارئ ثابتة أسفل الشاشة. أغلب زوار المواقع الطبية في مصر من الموبايل.'],
+['السرعة (Core Web Vitals)','تحميل المحتوى الرئيسي أقل من 2.5 ثانية (LCP)، استجابة أقل من 200 مللي ثانية (INP)، وثبات الصفحة أقل من 0.1 (CLS). صور WebP وفيديو مضغوط.'],
+['سهولة الوصول (WCAG 2.2 AA)','تباين ألوان كافٍ، أحجام خط مريحة، وصف بديل لكل صورة، تصفح كامل بلوحة المفاتيح، وتوافق مع قارئات الشاشة.'],
+['العربية والإنجليزية باحتراف','اتجاه RTL حقيقي وليس ترجمة شكلية، روابط منفصلة لكل لغة مع وسم hreflang، ومراجعة بشرية للمصطلحات الطبية وأسماء الأطباء.'],
+['محركات البحث (SEO)','روابط واضحة مثل /ar/ivf بدل index.php، عنوان ووصف لكل صفحة، خريطة موقع، وبيانات منظمة Schema من نوع Hospital وPhysician وMedicalClinic لتظهر المستشفى والأطباء في نتائج جوجل.'],
+['المحتوى الطبي الموثوق','كل مقال يحمل اسم الطبيب المراجع وتاريخ آخر تحديث، بلا وعود علاجية أو نسب نجاح غير موثقة، وتوضيح أن النتائج تختلف من حالة لأخرى.'],
+['الخصوصية وحماية البيانات','الالتزام بقانون حماية البيانات الشخصية المصري رقم 151 لسنة 2020: سياسة خصوصية، موافقة صريحة في النماذج، تشفير HTTPS، وعدم نشر صور مرضى أو أطفال إلا بموافقة مكتوبة.'],
+['الأمان','شهادة SSL، حماية النماذج من الرسائل المزعجة، نسخ احتياطي يومي، وتحديثات أمنية دورية.'],
+['القياس والتتبع','Google Analytics 4 وGoogle Search Console وتتبع كل حجز ومكالمة وضغطة واتساب، مع مصدر الزيارة، حتى تعرف الإدارة أي إعلان يأتي بمرضى.'],
+['الاعتمادات والثقة','عرض شهادات الاعتماد الحاصلة عليها المستشفى (مثل GAHAR أو IFSO لمركز السمنة) بشكل واضح، بعد تأكيدها من الإدارة.']
+].map(([h,p])=>`<div><b>${h}</b><span>${p}</span></div>`).join('');
+
+cards('map',[
+['الرئيسية','رسالة واضحة، أزرار الحجز والطوارئ والواتساب، الخدمات، الأطباء، الغرف، وقصص المرضى.'],
+['عن المستشفى','من نحن، الرؤية والرسالة، الاعتمادات، شركات التأمين، الوظائف.'],
+['الخدمات والمراكز','عيادة المرأة، متابعة الحمل، الولادة، المناظير النسائية، مركز الحقن المجهري، الحضانات، الطوارئ، العناية المركزة، المعمل، الصيدلية.'],
+['الأطباء','بحث حسب التخصص واليوم، وصفحة لكل طبيب بالسيرة والمواعيد وزر الحجز.'],
+['الغرف والأجنحة','صفحة لكل درجة إقامة: صور، فيديو جولة، المزايا، وزر «اسألي عن التوافر».'],
+['الحجز','حجز موعد، طلب حجز غرفة أو باقة ولادة، استشارة أونلاين للمرضى خارج الإسكندرية ومصر.'],
+['التثقيف الصحي','مقالات، فيديوهات، أسئلة شائعة مقسمة، وحاسبات الحمل والتبويض والتكلفة.'],
+['تواصل معنا','العنوان، خريطة، أرقام موحدة، واتساب، نموذج تواصل، وساعات العمل لكل قسم.']
+],([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`);
+
+cards('tech-cards',[
+['الواجهة','Next.js أو Astro: صفحات تُبنى مسبقًا فتفتح فورًا، ومناسبة لمحركات البحث، مع دعم كامل للعربية والإنجليزية.'],
+['إدارة المحتوى','نظام إدارة محتوى سهل (Headless CMS مثل Strapi أو Sanity) يعدّل منه فريق المستشفى الأطباء والمواعيد والمقالات بدون مبرمج.'],
+['الحجز والتواصل','نموذج حجز متصل بواتساب للأعمال وبريد فريق الحجز ولوحة متابعة، وقابل للربط لاحقًا بنظام المستشفى الداخلي.'],
+['الاستضافة','استضافة سحابية مع شبكة توزيع CDN، شهادة SSL، ونسخ احتياطي تلقائي. الدومين الحالي يبقى كما هو مع تحويل الروابط القديمة 301 حتى لا يُفقد ترتيب جوجل.']
+],([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`);
+
+const W=14;
+$('gantt').innerHTML=[
+['إصلاحات عاجلة',0,1],['المرحلة 1: الأساس والهوية',0,4],['المرحلة 2: الصفحات والتصوير',4,9],['المرحلة 3: الحجز والدفع',9,13],['اختبار وإطلاق',13,14]
+].map(([n,s,e])=>`<div><span>${n}</span><span class="track"><i style="inset-inline-start:${s/W*100}%;width:${(e-s)/W*100}%"></i></span></div>`).join('')+
+`<div><span></span><span style="display:flex;justify-content:space-between;color:var(--muted);font-size:13px"><span>الأسبوع 1</span><span>الأسبوع 7</span><span>الأسبوع 14</span></span></div>`;
+
+cards('phases',[
+['المرحلة 1 — الثقة والأساس','الأسابيع 1 إلى 4',['إصلاح الصفحات المعطلة وتوحيد الأرقام فورًا','الهوية البصرية ونظام التصميم','تصميم الصفحة الرئيسية وصفحات الخدمات','أزرار الحجز والطوارئ والواتساب في كل صفحة','إعداد التتبع وقياس خط الأساس']],
+['المرحلة 2 — الصور والصفحات','الأسابيع 5 إلى 9',['تصوير المستشفى والغرف والفريق','صفحات الأطباء والأقسام والغرف','صفحات الحقن المجهري والولادة والحضانات','معرض الصور والفيديو','النسخة الإنجليزية الكاملة']],
+['المرحلة 3 — الحجز والنمو','الأسابيع 10 إلى 14',['نظام الحجز المركزي مع التأكيد والتذكير','الاستشارة الأونلاين','الدفع أو العربون بعد اعتماد السياسة','المدونة والحاسبات','الاختبار والإطلاق وتدريب الفريق']]
+],([h,w,l])=>`<div class="card"><h3>${h}</h3><span class="tag t-ok">${w}</span><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`);
+
+$('kpis').innerHTML=[
+['طلبات الحجز من الموقع','زيادة شهرية مستمرة بعد الإطلاق','لوحة الحجز + GA4'],
+['ضغطات الاتصال والواتساب','تُتبع بالكامل حسب المصدر','GA4'],
+['سرعة الموقع على الموبايل','90 أو أكثر في PageSpeed، وكل مؤشرات Core Web Vitals باللون الأخضر','PageSpeed Insights'],
+['سهولة الوصول','100% من بنود WCAG 2.2 AA الأساسية','Lighthouse + مراجعة يدوية'],
+['الظهور في جوجل','الظهور في أول صفحة لعبارات مثل «حقن مجهري الإسكندرية» و«مستشفى ولادة سموحة»','Search Console'],
+['الصفحات المعطلة','صفر أخطاء 404 أو 500','Search Console + فحص دوري']
+].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+cards('need',[
+['الهوية','اللوجو بجودة عالية بنسخة فاتحة وداكنة، والألوان المعتمدة.'],
+['الأطباء','صورة رسمية، الاسم، الدرجة، التخصص، السيرة المختصرة، والمواعيد لكل طبيب.'],
+['الصور والفيديو','صور الواجهة والاستقبال والأقسام والغرف، أو موعد لجلسة تصوير احترافية.'],
+['الأسعار','قائمة الأسعار أو باقات الولادة، أو قرار باستخدام «طلب عرض سعر» بدلًا منها.'],
+['بيانات التواصل','العنوان المعتمد، رابط الخريطة، أرقام الحجز والطوارئ والواتساب، وساعات العمل لكل قسم.'],
+['السياسات والموافقات','سياسة الخصوصية والإلغاء والدفع، شهادات الاعتماد، قائمة شركات التأمين، وموافقات نشر قصص المرضى.']
+],([h,p])=>`<div class="card"><h3>${h}</h3><p>${p}</p></div>`);
+}
+</script>
+</body>
+</html>
